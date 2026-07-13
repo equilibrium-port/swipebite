@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/bite.dart';
+import '../swipe/swipe_page.dart';
+
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
 
@@ -34,9 +37,9 @@ class WelcomePage extends StatelessWidget {
                     children: [
                       const SizedBox(height: 30),
 
-                      const Text(
-                        "🍽",
-                        style: TextStyle(fontSize: 72),
+                      const Bite(
+                        mood: BiteMood.chef,
+                        size: 90,
                       ),
 
                       const SizedBox(height: 20),
@@ -66,7 +69,14 @@ class WelcomePage extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SwipePage(),
+                              ),
+                            );
+                          },
                           child: const Text("Create Room"),
                         ),
                       ),
